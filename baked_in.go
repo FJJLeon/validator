@@ -83,6 +83,7 @@ var (
 		"required_if":                   requiredIf,
 		"required_unless":               requiredUnless,
 		"skip_unless":                   skipUnless,
+		"skip_without_all":              skipWithoutAll,
 		"required_with":                 requiredWith,
 		"required_with_all":             requiredWithAll,
 		"required_without":              requiredWithout,
@@ -1978,6 +1979,18 @@ func skipUnless(fl FieldLevel) bool {
 	}
 	for i := 0; i < len(params); i += 2 {
 		if !requireCheckFieldValue(fl, params[i], params[i+1], false) {
+			return true
+		}
+	}
+	return hasValue(fl)
+}
+
+// skipWithoutAll is the validation function
+// The field under validation must be present and not empty only when any of the other specified fields are not present.
+func skipWithoutAll(fl FieldLevel) bool {
+	params := parseOneOfParam2(fl.Param())
+	for _, param := range params {
+		if requireCheckFieldKind(fl, param, true) {
 			return true
 		}
 	}

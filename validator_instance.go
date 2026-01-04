@@ -32,6 +32,7 @@ const (
 	requiredIfTag         = "required_if"
 	requiredUnlessTag     = "required_unless"
 	skipUnlessTag         = "skip_unless"
+	skipWithoutAllTag     = "skip_without_all"
 	excludedWithoutAllTag = "excluded_without_all"
 	excludedWithoutTag    = "excluded_without"
 	excludedWithTag       = "excluded_with"
@@ -129,7 +130,7 @@ func New(options ...Option) *Validate {
 		// these require that even if the value is nil that the validation should run, omitempty still overrides this behaviour
 		case requiredIfTag, requiredUnlessTag, requiredWithTag, requiredWithAllTag, requiredWithoutTag, requiredWithoutAllTag,
 			excludedIfTag, excludedUnlessTag, excludedWithTag, excludedWithAllTag, excludedWithoutTag, excludedWithoutAllTag,
-			skipUnlessTag:
+			skipUnlessTag, skipWithoutAllTag:
 			_ = v.registerValidation(k, wrapFunc(val), true, true)
 		default:
 			// no need to error check here, baked in will always be valid
